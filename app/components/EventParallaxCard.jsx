@@ -3,59 +3,50 @@
 import React, { memo } from "react";
 import { IoArrowForward, IoCalendarOutline } from "react-icons/io5";
 
-const ACCENT_THEMES = [
+const EDITORIAL_THEMES = [
   {
-    titleClass: "text-blue-400",
-    glowClass: "from-blue-600/20 via-transparent to-transparent",
-    borderClass: "border-blue-500/30",
-    buttonClass: "bg-blue-600 hover:bg-blue-500",
-    barClass: "bg-blue-500",
-    rippleBorder: "border-blue-400/75",
+    surface: "bg-paper",
+    accentBg: "bg-coral",
+    buttonClass: "bg-coral text-ink hover:bg-ink hover:text-paper",
+    editionText: "01",
   },
   {
-    titleClass: "text-red-400",
-    glowClass: "from-red-600/20 via-transparent to-transparent",
-    borderClass: "border-red-500/30",
-    buttonClass: "bg-red-600 hover:bg-red-500",
-    barClass: "bg-red-500",
-    rippleBorder: "border-red-400/75",
+    surface: "bg-paper-deep",
+    accentBg: "bg-aqua",
+    buttonClass: "bg-violet text-ink hover:bg-lime",
+    editionText: "02",
   },
   {
-    titleClass: "text-yellow-400",
-    glowClass: "from-yellow-500/20 via-transparent to-transparent",
-    borderClass: "border-yellow-500/30",
-    buttonClass: "bg-yellow-500 hover:bg-yellow-400 text-black",
-    barClass: "bg-yellow-400",
-    rippleBorder: "border-yellow-400/75",
+    surface: "bg-paper",
+    accentBg: "bg-lime",
+    buttonClass: "bg-lime text-ink hover:bg-ink hover:text-paper",
+    editionText: "03",
   },
   {
-    titleClass: "text-green-400",
-    glowClass: "from-green-600/20 via-transparent to-transparent",
-    borderClass: "border-green-500/30",
-    buttonClass: "bg-green-600 hover:bg-green-500",
-    barClass: "bg-green-500",
-    rippleBorder: "border-green-400/75",
+    surface: "bg-paper-deep",
+    accentBg: "bg-amber",
+    buttonClass: "bg-amber text-ink hover:bg-ink hover:text-paper",
+    editionText: "04",
   },
 ];
 
 function getStatusBadgeStyle(status) {
   if (status === "Register Now") {
-    return "bg-emerald-500/20 text-emerald-300 border-emerald-400/40";
+    return "bg-lime text-ink-solid border-ink";
   }
   if (status === "UPCOMING") {
-    return "bg-yellow-500/20 text-yellow-300 border-yellow-400/40";
+    return "bg-aqua text-ink-solid border-ink";
   }
-  return "bg-blue-500/20 text-blue-300 border-blue-400/40";
+  return "bg-paper-deep text-ink-muted border-ink-line";
 }
 
 /**
- * Curved full-viewport rectangular event card driven directly by GSAP ScrollTrigger.
- * Keeps React free of per-frame scroll updates and uses `visibility` toggling
- * managed by the GSAP timeline to avoid GPU overdraw and layout reflows.
+ * Editorial curved full-viewport event card driven by GSAP ScrollTrigger.
+ * Styled in the GDG TSEC Swiss Editorial system with GPU-composited horizontal
+ * overlapping parallax and isolated paint containment.
  */
-function EventParallaxCard({ event, index, total }) {
-  const theme = ACCENT_THEMES[index % ACCENT_THEMES.length];
-  const isFirst = index === 0;
+function EventParallaxCard({ event, index, total, onInspect }) {
+  const theme = EDITORIAL_THEMES[index % EDITORIAL_THEMES.length];
   const isLast = index === total - 1;
   const counterLabel = `${String(index + 1).padStart(2, "0")} / ${String(
     total
@@ -63,44 +54,44 @@ function EventParallaxCard({ event, index, total }) {
 
   return (
     <article
-      style={{ zIndex: (index + 1) * 10 }}
-      className="event-card absolute inset-1.5 sm:inset-3 bg-neutral-950 rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-white/15 overflow-hidden flex flex-col justify-between will-change-transform"
+      style={{ zIndex: (index + 1) * 10, contain: "layout paint style" }}
+      className={`event-card absolute inset-2 sm:inset-4 ${theme.surface} rounded-[24px] sm:rounded-[32px] lg:rounded-[40px] border border-ink overflow-hidden flex flex-col justify-between will-change-transform`}
     >
-      {/* Ambient GDG gradient */}
-      <div
-        className={`pointer-events-none absolute inset-0 bg-gradient-to-br ${theme.glowClass}`}
-      />
+      {/* Subtle architectural drafting grid inside card */}
+      <div className="pointer-events-none absolute inset-0 playground-grid opacity-70" />
 
-      {/* Lightweight single-ring center-to-corner ripple driven by GSAP */}
-      {!isFirst && (
-        <div className="pointer-events-none absolute inset-0 z-20 flex items-center justify-center overflow-hidden rounded-[inherit]">
-          <div
-            className={`event-card-ripple w-56 h-56 rounded-full border-2 ${theme.rippleBorder} opacity-0 will-change-transform`}
-          />
-        </div>
-      )}
+      {/* Large background edition watermark */}
+      <span
+        aria-hidden="true"
+        className="pointer-events-none absolute right-8 top-20 font-display text-[120px] sm:text-[180px] font-bold leading-none text-ink/[0.04] select-none"
+      >
+        {theme.editionText}
+      </span>
 
-      {/* Dimming scrim while next card overlaps above */}
-      <div className="event-card-dim pointer-events-none absolute inset-0 bg-black opacity-0 z-30 rounded-[inherit]" />
+      {/* Subtle obsidian dimming scrim while next card overlaps above */}
+      <div className="event-card-dim pointer-events-none absolute inset-0 bg-[#111111] opacity-0 z-30 rounded-[inherit] will-change-[opacity]" />
 
-      {/* Card content respecting Navbar & Chatbot safe areas */}
-      <div className="relative z-10 w-full h-full max-w-7xl mx-auto px-5 sm:px-8 lg:px-14 pt-24 sm:pt-28 pb-8 sm:pb-10 flex flex-col justify-between">
+      {/* Card content respecting sticky Navbar & Chatbot safe areas */}
+      <div className="relative z-10 w-full h-full max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-14 pt-20 sm:pt-24 pb-8 sm:pb-10 flex flex-col justify-between">
         {/* Top metadata row */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/10 pb-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-ink-line pb-4">
           <div className="flex items-center gap-3">
-            <span className={`h-2.5 w-2.5 rounded-full ${theme.barClass}`} />
-            <span className="font-mono text-xs sm:text-sm tracking-widest text-gray-400">
-              EVENT {counterLabel}
+            <span
+              className={`h-3 w-3 border border-ink ${theme.accentBg}`}
+              aria-hidden="true"
+            />
+            <span className="font-mono text-xs sm:text-sm tracking-widest text-ink-muted uppercase">
+              EVENT {counterLabel} · {event.categoryLabel}
             </span>
           </div>
 
-          <div className="flex items-center gap-3">
-            <span className="inline-flex items-center gap-1.5 text-xs sm:text-sm text-gray-300 bg-white/5 border border-white/10 px-3 py-1 rounded-full">
-              <IoCalendarOutline className="text-gray-400" />
+          <div className="flex items-center gap-2.5">
+            <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink bg-paper border border-ink-line px-3 py-1 rounded-[3px]">
+              <IoCalendarOutline className="text-ink-muted" />
               {event.date}
             </span>
             <span
-              className={`inline-flex items-center px-3 py-1 text-xs sm:text-sm font-semibold rounded-full border ${getStatusBadgeStyle(
+              className={`inline-flex items-center px-3 py-1 font-mono text-xs uppercase tracking-wider font-semibold rounded-[3px] border ${getStatusBadgeStyle(
                 event.status
               )}`}
             >
@@ -110,64 +101,76 @@ function EventParallaxCard({ event, index, total }) {
         </div>
 
         {/* Main split content */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center my-auto py-4">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center my-auto py-3">
           {/* Poster / Image with horizontal parallax */}
           <div className="lg:col-span-6 lg:order-2 w-full">
-            <div
-              className={`relative w-full h-[25dvh] sm:h-[33dvh] lg:h-[50dvh] max-h-[480px] rounded-2xl border ${theme.borderClass} bg-black/60 overflow-hidden`}
-            >
-              <img
-                src={event.imgSrc}
-                alt={`Poster for ${event.title}`}
-                decoding="async"
-                loading="eager"
-                className="event-card-img w-[114%] max-w-none -ml-[7%] h-full object-cover will-change-transform"
-              />
-              <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15" />
+            <div className="border border-ink bg-paper p-2 rounded-xl">
+              <div className="relative w-full h-[24dvh] sm:h-[32dvh] lg:h-[46dvh] max-h-[440px] rounded-lg border border-ink-line bg-paper-deep overflow-hidden">
+                <img
+                  src={event.imgSrc}
+                  alt={`Poster for ${event.title}`}
+                  decoding="async"
+                  loading="eager"
+                  className="event-card-img w-[114%] max-w-none -ml-[7%] h-full object-cover will-change-transform"
+                />
+              </div>
+              <div className="pt-2 px-1 flex items-center justify-between font-mono text-[11px] text-ink-muted uppercase">
+                <span>{event.subtitle || "GDG TSEC EXHIBITION"}</span>
+                <span>TSEC // MUMBAI</span>
+              </div>
             </div>
           </div>
 
           {/* Event details */}
           <div className="lg:col-span-6 lg:order-1 flex flex-col items-start text-left">
-            <h2
-              className={`text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 ${theme.titleClass}`}
+            <span
+              className={`inline-block ${theme.accentBg} border border-ink px-2.5 py-0.5 font-mono text-xs uppercase tracking-widest text-ink-solid mb-4`}
             >
+              {event.badge}
+            </span>
+
+            <h2 className="font-display text-3xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-ink leading-[0.98] mb-4">
               {event.title}
             </h2>
 
-            <p className="text-gray-300 text-sm sm:text-lg lg:text-xl leading-relaxed max-w-xl mb-6 sm:mb-8">
+            <p className="font-body text-ink-muted text-sm sm:text-lg leading-relaxed max-w-xl mb-6 sm:mb-8">
               {event.details}
             </p>
 
-            {event.link ? (
-              <a
-                href={event.link}
-                target="_blank"
-                rel="noopener noreferrer"
-                className={`inline-flex items-center gap-2.5 px-6 py-3 rounded-xl text-sm sm:text-base font-bold text-white transition-transform duration-200 hover:scale-[1.03] ${theme.buttonClass}`}
+            <div className="flex flex-wrap items-center gap-3">
+              {event.link && (
+                <a
+                  href={event.link}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`btn-water btn-water-ink inline-flex items-center gap-2 border border-ink px-5 py-2.5 rounded-[3px] font-body text-sm sm:text-base font-semibold ${theme.accentBg} text-ink-solid`}
+                >
+                  <span>
+                    {event.status === "Register Now"
+                      ? "Register Now"
+                      : "Visit Event Page"}
+                  </span>
+                  <IoArrowForward />
+                </a>
+              )}
+
+              <button
+                type="button"
+                onClick={() => onInspect(event)}
+                className="btn-water btn-water-lime inline-flex items-center gap-2 bg-paper text-ink border border-ink px-4 py-2.5 rounded-[3px] font-mono text-xs uppercase tracking-wider"
               >
-                <span>
-                  {event.status === "Register Now"
-                    ? "Register Now"
-                    : "Visit Event Page"}
-                </span>
-                <IoArrowForward />
-              </a>
-            ) : (
-              <span className="inline-flex items-center gap-2 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium text-gray-400 bg-white/5 border border-white/10">
-                {event.status === "UPCOMING"
-                  ? "Registration opening soon"
-                  : "GDG TSEC Archive"}
-              </span>
-            )}
+                <span>Exhibition Detail</span>
+                <span aria-hidden="true">→</span>
+              </button>
+            </div>
           </div>
         </div>
 
         {/* Bottom hint strip */}
-        <div className="flex items-center justify-between text-xs text-gray-500 pt-2 border-t border-white/10">
-          <span>GDG TSEC</span>
-          <span className="pr-14 sm:pr-24">
-            {isLast ? "Scroll down to continue ↓" : "Scroll to slide →"}
+        <div className="flex items-center justify-between font-mono text-xs text-ink-muted pt-2 border-t border-ink-line">
+          <span>GDG TSEC // ARCHIVE</span>
+          <span className="pr-20 sm:pr-28">
+            {isLast ? "SCROLL DOWN TO ARCHIVE ↓" : "SCROLL TO SLIDE →"}
           </span>
         </div>
       </div>

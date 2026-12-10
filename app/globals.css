@@ -1,38 +1,430 @@
-
 @import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
 
 :root {
-  --background: hsl(0 0% 0%);
-  --foreground: hsl(0 0% 98%);
+  --theme-paper: #F3F0E8;
+  --theme-paper-deep: #E8E4DA;
+  --theme-ink: #171717;
+  --theme-ink-muted: #595854;
+  --theme-ink-line: #D2CEC2;
+  --theme-ink-solid: #171717;
+  --theme-paper-solid: #F3F0E8;
+  --theme-obsidian: #171717;
+  --theme-border-ink: #171717;
+  --theme-lime: #C6F36B;
+  --theme-coral: #FF735C;
+  --theme-violet: #8274EA;
+  --theme-aqua: #68D5D0;
+  --theme-amber: #F2C94C;
+  --theme-grid-line: rgba(23, 23, 23, 0.045);
+  --theme-blueprint-line: rgba(130, 116, 234, 0.14);
+  --theme-shadow-hard: #171717;
+  --theme-input-focus: #E8E4DA;
+  --background: #F3F0E8;
+  --foreground: #171717;
 }
 
+html.dark {
+  --theme-paper: #1A1A1A;
+  --theme-paper-deep: #242422;
+  --theme-ink: #F3F0E8;
+  --theme-ink-muted: #A6A298;
+  --theme-ink-line: #34332F;
+  --theme-ink-solid: #171717;
+  --theme-paper-solid: #F3F0E8;
+  --theme-obsidian: #111111;
+  --theme-border-ink: #4A4842;
+  --theme-lime: #C6F36B;
+  --theme-coral: #FF735C;
+  --theme-violet: #9588F5;
+  --theme-aqua: #68D5D0;
+  --theme-amber: #F2C94C;
+  --theme-grid-line: rgba(243, 240, 232, 0.055);
+  --theme-blueprint-line: rgba(149, 136, 245, 0.16);
+  --theme-shadow-hard: #000000;
+  --theme-input-focus: #2B2A27;
+  --background: #1A1A1A;
+  --foreground: #F3F0E8;
+  color-scheme: dark;
+}
 
+@theme inline {
+  --color-paper: var(--theme-paper);
+  --color-paper-deep: var(--theme-paper-deep);
+  --color-ink: var(--theme-ink);
+  --color-ink-muted: var(--theme-ink-muted);
+  --color-ink-line: var(--theme-ink-line);
+  --color-ink-solid: var(--theme-ink-solid);
+  --color-paper-solid: var(--theme-paper-solid);
+  --color-obsidian: var(--theme-obsidian);
+  --color-lime: var(--theme-lime);
+  --color-coral: var(--theme-coral);
+  --color-violet: var(--theme-violet);
+  --color-aqua: var(--theme-aqua);
+  --color-amber: var(--theme-amber);
+  --color-google-blue: #4285F4;
+  --color-google-red: #EA4335;
+  --color-google-yellow: #FBBC04;
+  --color-google-green: #34A853;
+
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-dm-sans), "DM Sans", sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", monospace;
+}
+
+html {
+  background-color: var(--theme-paper);
+  color: var(--theme-ink);
+}
 
 body {
-  background-color: hsl(var(--background));
-  color: hsl(var(--foreground));
+  background-color: var(--theme-paper);
+  color: var(--theme-ink);
+  font-family: var(--font-dm-sans), "DM Sans", sans-serif;
 }
 
-@keyframes pulse {
-  0%, 100% { opacity: 1; }
-  50% { opacity: 0.5; }
+/* Disable intermediate CSS transitions during View Transition snapshot capture */
+html.theme-switching *,
+html.theme-switching *::before,
+html.theme-switching *::after {
+  transition: none !important;
 }
 
-@theme {
-  --animate-tile: tile 8s infinite;
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
 
-  @keyframes tile {
-    0%, 12.5%, 100%: { opacity: 1 },
-    25%, 82.5%: { opacity: 0 }
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+::selection {
+  background-color: #C6F36B;
+  color: #171717;
+}
+
+body.is__transitioning a {
+  pointer-events: none;
+}
+
+/* Refined dark-mode framing border without breaking hover/focus utility cascade */
+@layer utilities {
+  :where(html.dark) .border-ink {
+    border-color: var(--theme-border-ink);
+  }
+  :where(html.dark) .divide-ink > :not(:last-child) {
+    border-color: var(--theme-border-ink);
   }
 }
 
+/* Subtle architectural drafting grid */
+.playground-grid {
+  background-image:
+    linear-gradient(to right, var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-grid-line) 1px, transparent 1px);
+  background-size: 80px 80px;
+}
 
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--theme-blueprint-line) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--theme-blueprint-line) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
 
+.vertical-label {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+}
 
+/* Editorial nav underline reveal */
+.nav-item-link {
+  position: relative;
+}
+.nav-item-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 1.5px;
+  background-color: var(--theme-ink);
+  transform: scaleX(0);
+  transform-origin: right center;
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+.nav-item-link:hover::after {
+  transform: scaleX(1);
+  transform-origin: left center;
+}
 
+/* Contact editorial underline inputs */
+.editorial-input {
+  background: transparent;
+  border-bottom: 1.5px solid var(--theme-border-ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease, padding-left 0.2s ease;
+}
+.editorial-input:focus {
+  outline: none;
+  border-bottom-width: 2px;
+  border-bottom-color: var(--theme-ink);
+  background-color: var(--theme-input-focus);
+  padding-left: 12px;
+}
 
+/* Contact signal & wave keyframes */
+.signal-sweep {
+  animation: sweepSignal 1.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sweepSignal {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(0%); }
+}
 
+.wave-float {
+  animation: wavePulse 6s ease-in-out infinite alternate;
+}
+@keyframes wavePulse {
+  0% { transform: translateY(0px); }
+  100% { transform: translateY(-4px); }
+}
 
+.particle-travel {
+  animation: particleMove 5s linear infinite;
+}
+@keyframes particleMove {
+  0% { transform: translateX(0px); }
+  100% { transform: translateX(120px); }
+}
 
-/* card */
+.envelope-flap {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  transform-origin: top center;
+}
+.channel-row:hover .envelope-flap {
+  transform: rotateX(165deg);
+}
+
+/* Sponsors exhibition interactions */
+.exhibit-takeover {
+  transition: background-color 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.exhibit-takeover:hover .logo-badge {
+  transform: scale(1.06);
+}
+.logo-badge {
+  transition: transform 240ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.story-reveal {
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 280ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.exhibit-story:hover .story-reveal,
+.exhibit-story:focus-within .story-reveal {
+  clip-path: inset(0 0 0 0);
+}
+.kinetic-title {
+  transition: letter-spacing 260ms cubic-bezier(0.16, 1, 0.3, 1), transform 260ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.exhibit-kinetic:hover .kinetic-title {
+  letter-spacing: 0.05em;
+  transform: translateX(6px);
+}
+
+/* Teams portrait & index hover */
+.member-frame .member-img {
+  transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.member-frame:hover .member-img {
+  transform: scale(1.04);
+}
+.dept-index-list:hover .dept-index-row:not(:hover) {
+  opacity: 0.45;
+}
+.dept-index-row {
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.dept-index-row:hover {
+  transform: translateX(8px);
+}
+
+/* Events modal transitions */
+@keyframes fragmentReassemble {
+  0% { clip-path: inset(0 40% 40% 0); transform: translate(-12px, 12px) scale(0.97); }
+  55% { clip-path: inset(0 10% 0 0); transform: translate(4px, -4px) scale(1.01); }
+  100% { clip-path: inset(0 0 0 0); transform: translate(0, 0) scale(1); }
+}
+@keyframes blueprintReveal {
+  0% { clip-path: inset(0 0 100% 0); transform: translateY(16px); }
+  100% { clip-path: inset(0 0 0 0); transform: translateY(0); }
+}
+@keyframes typographicMask {
+  0% { clip-path: inset(0 100% 0 0); transform: translateX(-18px); }
+  100% { clip-path: inset(0 0 0 0); transform: translateX(0); }
+}
+@keyframes modularBlock {
+  0% { clip-path: polygon(0 0, 50% 0, 50% 50%, 0 50%); transform: scale(0.95); }
+  100% { clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%); transform: scale(1); }
+}
+.trans-fragment { animation: fragmentReassemble 480ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.trans-blueprint { animation: blueprintReveal 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.trans-typo { animation: typographicMask 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+.trans-modular { animation: modularBlock 450ms cubic-bezier(0.16, 1, 0.3, 1) both; }
+
+/* Infinite scrolling GDG Lens rows */
+@keyframes lensMarqueeLeft {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+@keyframes lensMarqueeRight {
+  0% { transform: translate3d(-50%, 0, 0); }
+  100% { transform: translate3d(0, 0, 0); }
+}
+.lens-track-left {
+  animation: lensMarqueeLeft 32s linear infinite;
+}
+.lens-track-right {
+  animation: lensMarqueeRight 34s linear infinite;
+}
+.lens-row:hover .lens-track-left,
+.lens-row:hover .lens-track-right {
+  animation-play-state: paused;
+}
+
+/* Water / liquid-fill hover effect for primary & interactive buttons */
+@layer components {
+  .btn-water {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+    transition:
+      color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-color 480ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-water::before,
+  .btn-water::after {
+    content: "";
+    position: absolute;
+    left: -25%;
+    width: 150%;
+    height: 260%;
+    pointer-events: none;
+    transition:
+      top 760ms cubic-bezier(0.22, 1, 0.36, 1),
+      border-radius 760ms cubic-bezier(0.22, 1, 0.36, 1),
+      transform 760ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .btn-water::before {
+    top: 112%;
+    z-index: -2;
+    background-color: var(--water-crest, rgba(255, 255, 255, 0.32));
+    border-radius: 44% 48% 0 0;
+    transform: rotate(5deg);
+  }
+  .btn-water::after {
+    top: 122%;
+    z-index: -1;
+    background-color: var(--water-bg, #171717);
+    border-radius: 46% 42% 0 0;
+    transform: rotate(-5deg);
+    transition-duration: 820ms;
+    transition-delay: 60ms;
+  }
+  .btn-water:hover::before,
+  .btn-water:focus-visible::before {
+    top: -55%;
+    border-radius: 16% 20% 0 0;
+    transform: rotate(0deg);
+  }
+  .btn-water:hover::after,
+  .btn-water:focus-visible::after {
+    top: -45%;
+    border-radius: 14% 18% 0 0;
+    transform: rotate(0deg);
+  }
+  .btn-water:disabled:hover::before,
+  .btn-water:disabled:hover::after {
+    top: 122%;
+  }
+
+  .btn-water-ink {
+    --water-bg: #111111;
+    --water-text: #FFFFFF;
+    --water-crest: rgba(17, 17, 17, 0.35);
+  }
+  html.dark .btn-water-ink:hover,
+  html.dark .btn-water-ink:focus-visible {
+    border-color: var(--theme-lime);
+  }
+  .btn-water-lime {
+    --water-bg: #C6F36B;
+    --water-text: #000000;
+    --water-crest: rgba(198, 243, 107, 0.5);
+  }
+  .btn-water-violet {
+    --water-bg: #8274EA;
+    --water-text: #FFFFFF;
+    --water-crest: rgba(130, 116, 234, 0.45);
+  }
+  .btn-water-coral {
+    --water-bg: #FF735C;
+    --water-text: #000000;
+    --water-crest: rgba(255, 115, 92, 0.45);
+  }
+  .btn-water-paper {
+    --water-bg: #F3F0E8;
+    --water-text: #000000;
+    --water-crest: rgba(243, 240, 232, 0.4);
+  }
+}
+
+/* Override Tailwind text-* utilities cleanly on hover/focus */
+.btn-water:hover,
+.btn-water:focus-visible {
+  color: var(--water-text, #FFFFFF) !important;
+}
+.btn-water:hover *,
+.btn-water:focus-visible * {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .signal-sweep,
+  .wave-float,
+  .particle-travel,
+  .trans-fragment,
+  .trans-blueprint,
+  .trans-typo,
+  .trans-modular,
+  .lens-track-left,
+  .lens-track-right {
+    animation: none !important;
+    clip-path: none !important;
+    transform: none !important;
+  }
+  .btn-water::before,
+  .btn-water::after {
+    transition: none !important;
+  }
+  .nav-item-link::after,
+  .envelope-flap,
+  .editorial-input,
+  .exhibit-takeover,
+  .logo-badge,
+  .story-reveal,
+  .kinetic-title,
+  .member-frame .member-img,
+  .dept-index-row {
+    transition: none !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
