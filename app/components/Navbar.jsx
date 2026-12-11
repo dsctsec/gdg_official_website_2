@@ -5,14 +5,6 @@ import { usePathname } from "next/navigation";
 import { cn } from "../../lib/utils";
 import { ThemeToggle } from "./ThemeProvider";
 
-const ROUTE_INDEX = {
-  "/": "01",
-  "/teams": "02",
-  "/events": "03",
-  "/sponsors": "04",
-  "/contact": "05",
-};
-
 const COMMUNITY_URL =
   "https://gdg.community.dev/gdg-on-campus-thadomal-shahani-engineering-college-mumbai-india/";
 
@@ -28,49 +20,21 @@ export default function Navbar() {
     { name: "Contact", href: "/contact" },
   ];
 
-  const routeCode = ROUTE_INDEX[pathname] || "01";
-
   return (
     <header className="sticky top-0 z-[70] w-full bg-paper/95 backdrop-blur-sm border-b border-ink-line">
       <div className="max-w-[1360px] mx-auto px-5 sm:px-8 lg:px-10 py-3.5 sm:py-4 flex items-center justify-between gap-6">
-        {/* Left: GDG Four-Color Reference Mark + Wordmark + Route Index */}
+        {/* Left: GDG TSEC Logo */}
         <div className="flex items-center gap-4">
           <Link
             href="/"
             className="inline-flex items-center gap-3 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
           >
-            <svg
-              width="30"
-              height="20"
-              viewBox="0 0 36 24"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M13.5 3.5L5.2 11.8C4.4 12.6 4.4 13.9 5.2 14.7L6.8 16.3C7.6 17.1 8.9 17.1 9.7 16.3L18 8C18.8 7.2 18.8 5.9 18 5.1L16.4 3.5C15.6 2.7 14.3 2.7 13.5 3.5Z"
-                fill="#4285F4"
-              />
-              <path
-                d="M5.2 11.8C4.4 12.6 4.4 13.9 5.2 14.7L13.5 23C14.3 23.8 15.6 23.8 16.4 23L18 21.4C18.8 20.6 18.8 19.3 18 18.5L9.7 10.2C8.9 9.4 7.6 9.4 6.8 10.2L5.2 11.8Z"
-                fill="#EA4335"
-              />
-              <path
-                d="M22.5 3.5L30.8 11.8C31.6 12.6 31.6 13.9 30.8 14.7L29.2 16.3C28.4 17.1 27.1 17.1 26.3 16.3L18 8C17.2 7.2 17.2 5.9 18 5.1L19.6 3.5C20.4 2.7 21.7 2.7 22.5 3.5Z"
-                fill="#FBBC04"
-              />
-              <path
-                d="M30.8 11.8C31.6 12.6 31.6 13.9 30.8 14.7L22.5 23C21.7 23.8 20.4 23.8 19.6 23L18 21.4C17.2 20.6 17.2 19.3 18 18.5L26.3 10.2C27.1 9.4 28.4 9.4 29.2 10.2L30.8 11.8Z"
-                fill="#34A853"
-              />
-            </svg>
-            <span className="font-display text-lg font-semibold tracking-tight text-ink">
-              GDG TSEC
-            </span>
+            <img
+              src="/Logo.png"
+              alt="GDG TSEC"
+              className="h-10 w-[54px] object-contain"
+            />
           </Link>
-          <span className="hidden lg:inline-block font-mono text-[11px] uppercase tracking-wider text-ink-muted border-l border-ink-line pl-4">
-            MUMBAI // {routeCode}
-          </span>
         </div>
 
         {/* Desktop Nav */}
@@ -172,7 +136,6 @@ export default function Navbar() {
         <div className="px-5 py-5 flex flex-col gap-2">
           <div className="font-mono text-[11px] uppercase tracking-widest text-ink-muted pb-2 border-b border-ink-line flex justify-between">
             <span>NAVIGATION INDEX</span>
-            <span>MUMBAI // {routeCode}</span>
           </div>
 
           {navLinks.map((link, idx) => {

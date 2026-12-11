@@ -198,10 +198,138 @@ const TEAM_MEMBERS = [
   },
 ];
 
+const teamPhotoMember = (name, title, dept, asset, bio) => ({
+  name,
+  title,
+  dept,
+  cover: `/teams/2027/${asset}.jpg`,
+  bio,
+});
+
+const teamImagePosition = (member) =>
+  member.name === "Ved" && member.dept === "Editorial"
+    ? "object-[center_35%]"
+    : "object-top";
+
+const TEAM_2027 = {
+  leads: [
+    teamPhotoMember("Rachit", "CHAPTER LEAD", "Chapter Leadership", "Rachit_SCOM_Lead", "Leading the GDG TSEC community for 2027."),
+    teamPhotoMember("Shriya", "CHAPTER LEAD", "Chapter Leadership", "Shriya_SCOM_Lead", "Leading the GDG TSEC community for 2027."),
+  ],
+  departments: [
+    {
+      name: "Technical",
+      accent: "bg-lime",
+      hover: "hover:bg-lime/30",
+      tagline: "Building software, cloud tools, and developer experiences.",
+      head: teamPhotoMember("Vansh Sharma", "TECHNICAL HEAD", "Technical", "Vansh_SCOM_TechLead", "Leading the technical team and its developer programs."),
+      scoms: [
+        teamPhotoMember("Neeraj", "TECHNICAL JOINT HEAD", "Technical", "Neeraj_Scom_JointTechHead", "Co-leading the technical team."),
+        teamPhotoMember("Janvi", "TECHNICAL JOINT HEAD", "Technical", "Janvi_SCOM_JointTechHead", "Co-leading the technical team."),
+      ],
+      jcoms: [
+        teamPhotoMember("Habib", "JCOM", "Technical", "Habib_JCOM_Tech", "Technical team member."),
+        teamPhotoMember("Hitesh", "JCOM", "Technical", "Hitesh_JCOM_Technical", "Technical team member."),
+        teamPhotoMember("Pritesh", "JCOM", "Technical", "Pritesh_JCOM_Tech", "Technical team member."),
+        teamPhotoMember("Swaroop", "JCOM", "Technical", "Swaroop_JCOM_tech", "Technical team member."),
+      ],
+    },
+    {
+      name: "Marketing",
+      accent: "bg-aqua",
+      hover: "hover:bg-aqua/25",
+      tagline: "Telling our story and growing the community.",
+      head: teamPhotoMember("Mayank", "MARKETING HEAD", "Marketing", "Mayank_SCOM_MarketingHead", "Leading marketing and community outreach."),
+      scoms: [
+        teamPhotoMember("Ananya", "SCOM", "Marketing", "Ananya_SCOM_Marketing", "Senior Committee member in Marketing."),
+        teamPhotoMember("Arav", "SCOM", "Marketing", "Arav_SCOM_Marketing", "Senior Committee member in Marketing."),
+      ],
+      jcoms: [
+        teamPhotoMember("Debosmita", "JCOM", "Marketing", "Debosmita_JCOM_Marketing", "Marketing team member."),
+        teamPhotoMember("Ira", "JCOM", "Marketing", "Ira_JCOM_Marketing", "Marketing team member."),
+        teamPhotoMember("Meghan", "JCOM", "Marketing", "Meghan_JCOM_marketing", "Marketing team member."),
+        teamPhotoMember("Vineet", "JCOM", "Marketing", "Vineet_JCOM_Marketing", "Marketing team member."),
+        teamPhotoMember("JCOM", "JCOM", "Marketing", "Marketing_JCOM", "Marketing team member."),
+        teamPhotoMember("JCOM", "JCOM", "Marketing", "Marketing_JCOM_1", "Marketing team member."),
+      ],
+    },
+    {
+      name: "Editorial",
+      accent: "bg-coral",
+      hover: "hover:bg-coral/20",
+      tagline: "Sharing ideas, stories, and technical knowledge.",
+      head: teamPhotoMember("Achal", "EDITORIAL HEAD", "Editorial", "Achal_SCOM_EditorialHead", "Leading the editorial team and community storytelling."),
+      scoms: [
+        teamPhotoMember("Divya", "SCOM", "Editorial", "Divya_SCOM_Editorial", "Senior Committee member in Editorial."),
+      ],
+      jcoms: [
+        teamPhotoMember("Jugrajsingh", "JCOM", "Editorial", "Jugrajsingh_JCOM_Editorial", "Editorial team member."),
+        teamPhotoMember("Khushi", "JCOM", "Editorial", "Khushi_JCOM_Editorial", "Editorial team member."),
+        teamPhotoMember("Nicole", "JCOM", "Editorial", "Nicole_JCOM_Editorial", "Editorial team member."),
+        teamPhotoMember("Ved", "JCOM", "Editorial", "Ved_JCOM_Editorial", "Editorial team member."),
+        teamPhotoMember("JCOM", "JCOM", "Editorial", "Editorial_JCOM", "Editorial team member."),
+      ],
+    },
+    {
+      name: "Design",
+      accent: "bg-violet",
+      hover: "hover:bg-violet/20",
+      tagline: "Shaping the visual identity and experience.",
+      head: teamPhotoMember("Siddhant", "DESIGN HEAD", "Design", "Siddhant_SCOM_DesignHead", "Leading the design team and visual direction."),
+      scoms: [],
+      jcoms: [
+        teamPhotoMember("Anushka", "JCOM", "Design", "Anushka_JCOM_Design", "Design team member."),
+        teamPhotoMember("Palash", "JCOM", "Design", "Palash_JCOM_Design", "Design team member."),
+        teamPhotoMember("Yathansh", "JCOM", "Design", "Yathansh_JCOM_Design", "Design team member."),
+        teamPhotoMember("Yuti", "JCOM", "Design", "Yuti_JCOM_Design", "Design team member."),
+        teamPhotoMember("JCOM", "JCOM", "Design", "Design_JCOM", "Design team member."),
+      ],
+    },
+    {
+      name: "Operations",
+      accent: "bg-amber",
+      hover: "hover:bg-amber/25",
+      tagline: "Making every event work seamlessly.",
+      head: teamPhotoMember("Varun", "OPERATIONS HEAD", "Operations", "Varun_SCOM_operationalHead", "Leading operations and event execution."),
+      scoms: [
+        teamPhotoMember("Mohit", "SCOM", "Operations", "Mohit_SCOM_Operational", "Senior Committee member in Operations."),
+      ],
+      jcoms: [
+        teamPhotoMember("Prachi", "JCOM", "Operations", "Prachi_JCOM_operational", "Operations team member."),
+        teamPhotoMember("Saish", "JCOM", "Operations", "Saish_JCOM_Operational", "Operations team member."),
+        teamPhotoMember("Sangeet", "JCOM", "Operations", "Sangeet_JCOM_OPERATIONS", "Operations team member."),
+        teamPhotoMember("Trishala", "JCOM", "Operations", "Trishala_JCOM_Operational", "Operations team member."),
+        teamPhotoMember("Vaishnav", "JCOM", "Operations", "Vaishnav_JCOM_Operational", "Operations team member."),
+        teamPhotoMember("JCOM", "JCOM", "Operations", "Operational_JCOM", "Operations team member."),
+      ],
+    },
+  ],
+};
+
+function TeamPersonCard({ member, onSelect, featured = false }) {
+  return (
+    <button
+      type="button"
+      onClick={() => onSelect(member)}
+      className={`member-frame group mx-auto w-full ${featured ? "max-w-[360px]" : "max-w-[250px]"} text-left border border-ink bg-paper p-2.5 transition-colors hover:bg-paper-deep focus-visible:outline focus-visible:outline-2 focus-visible:outline-ink`}
+    >
+      <div className={`relative overflow-hidden border border-ink-line bg-paper-deep ${featured ? "aspect-[4/5]" : "aspect-[5/6]"}`}>
+        <img src={member.cover} alt={member.name === "JCOM" ? `${member.dept} JCOM member` : member.name} loading="lazy" decoding="async" className={`member-img h-full w-full object-cover ${teamImagePosition(member)}`} />
+        <span className="absolute right-2 top-2 h-3 w-3 border border-ink bg-google-blue" aria-hidden="true" />
+      </div>
+      <div className="flex min-w-0 flex-col gap-1 pt-3">
+        <span className={`truncate font-display font-semibold text-ink ${featured ? "text-xl sm:text-2xl" : "text-base"}`}>{member.name}</span>
+        <span className="font-mono text-[10px] uppercase tracking-wider text-ink-muted">{member.title}</span>
+      </div>
+    </button>
+  );
+}
+
 const findMember = (name) => TEAM_MEMBERS.find((m) => m.name === name);
 
 export default function TeamsPage() {
   const [selected, setSelected] = useState(null);
+  const [selectedYear, setSelectedYear] = useState("2026");
   const heroCollageRef = useRef(null);
 
   const { scrollYProgress: collageProgress } = useScroll({
@@ -281,10 +409,39 @@ export default function TeamsPage() {
               GDG TSEC / THE PEOPLE BEHIND THE COMMUNITY
             </span>
             <span className="font-mono text-xs uppercase tracking-widest text-ink">
-              EXHIBITION 02 // 21 COMMITTEE MEMBERS
+              {selectedYear === "2026" ? "EXHIBITION 02 // 21 COMMITTEE MEMBERS" : "EXHIBITION 02 // 39 COMMITTEE MEMBERS"}
             </span>
           </div>
 
+          <div className="flex justify-center py-7 sm:py-9">
+            <div
+              className="inline-flex items-center rounded-full border border-ink-line bg-paper-deep p-1.5 shadow-sm"
+              role="group"
+              aria-label="Select team year"
+            >
+              {["2026", "2027"].map((year) => (
+                <button
+                  key={year}
+                  type="button"
+                  onClick={() => {
+                    setSelectedYear(year);
+                    setSelected(null);
+                  }}
+                  aria-pressed={selectedYear === year}
+                  className={`min-w-[76px] rounded-full px-5 py-2.5 font-display text-sm font-semibold transition-all duration-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-google-blue focus-visible:outline-offset-2 ${
+                    selectedYear === year
+                      ? "bg-google-blue text-white shadow-[0_3px_12px_rgba(66,133,244,0.3)]"
+                      : "text-ink-muted hover:text-ink"
+                  }`}
+                >
+                  {year}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          {selectedYear === "2026" ? (
+            <>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-start">
             {/* Left: Vertical Label + Oversized Editorial Headline */}
             <div className="lg:col-span-6 flex gap-4 sm:gap-6">
@@ -435,8 +592,147 @@ export default function TeamsPage() {
               </motion.div>
             </div>
           </div>
+            </>
+          ) : (
+            <section className="py-6 sm:py-8" aria-labelledby="team-2027-heading">
+              <div className="mb-8 text-center sm:mb-10">
+                <span className="font-mono text-xs uppercase tracking-[0.2em] text-ink-muted">GDG TSEC / 2027 COMMITTEE</span>
+                <h2 id="team-2027-heading" className="mt-3 font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">Meet the 2027 team</h2>
+                <p className="mx-auto mt-3 max-w-xl font-body text-base leading-relaxed text-ink-muted">One committee, five departments, building together.</p>
+              </div>
+
+              <section aria-labelledby="chapter-leads-heading" className="mb-9 border-b border-ink-line pb-8 sm:mb-10 sm:pb-9">
+                <div className="mb-7 flex items-center justify-between gap-4 border-b border-ink-line pb-3">
+                  <div className="flex items-center gap-3">
+                    <span className="border border-ink bg-lime px-3 py-1.5 font-display text-sm font-bold tracking-wide text-ink-solid">COMMITTEE</span>
+                    <h3 id="chapter-leads-heading" className="font-display text-lg font-semibold tracking-wide text-ink-muted">LEADS</h3>
+                  </div>
+                  <span className="font-mono text-xs text-ink-muted">2027</span>
+                </div>
+                <div className="mx-auto grid max-w-3xl grid-cols-2 items-start gap-3 sm:gap-5">
+                  {TEAM_2027.leads.map((member) => <TeamPersonCard key={member.cover} member={member} onSelect={setSelected} featured />)}
+                </div>
+              </section>
+
+              <section
+                aria-labelledby="dept-index-2027-heading"
+                className="py-8 sm:py-12 border-b border-ink-line"
+              >
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <h3 id="dept-index-2027-heading" className="font-mono text-xs uppercase tracking-widest text-ink-muted">
+                    THE DEPARTMENT INDEX — SELECT TO EXPLORE
+                  </h3>
+                  <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">05 DEPARTMENTS</span>
+                </div>
+                <nav aria-label="2027 Department Index" className="dept-index-list flex flex-col border-t border-ink-line">
+                  {TEAM_2027.departments.map((team, index) => (
+                    <a
+                      key={team.name}
+                      href={`#team-2027-${index}`}
+                      className={`dept-index-row group flex flex-col justify-between gap-3 border-b border-ink-line px-3 py-5 transition-colors duration-150 sm:flex-row sm:items-center ${team.hover}`}
+                    >
+                      <div className="flex items-baseline gap-4 sm:gap-8">
+                        <span className="font-mono text-xs text-ink-muted group-hover:text-ink sm:text-sm">0{index + 1} /</span>
+                        <span className="font-display text-3xl font-bold tracking-tight text-ink sm:text-5xl">{team.name.toUpperCase()}</span>
+                      </div>
+                      <div className="flex items-center justify-between gap-5 sm:justify-end">
+                        <span className="font-body text-sm text-ink-muted group-hover:text-ink sm:text-base">{team.tagline}</span>
+                        <span className={`inline-block h-4 w-4 shrink-0 border border-ink ${team.accent}`} aria-hidden="true" />
+                        <span className="font-mono text-lg text-ink transition-transform duration-150 group-hover:translate-x-1" aria-hidden="true">→</span>
+                      </div>
+                    </a>
+                  ))}
+                </nav>
+              </section>
+
+              <div className="space-y-0">
+                {TEAM_2027.departments.map((team, index) => (
+                  <section key={team.name} aria-labelledby={`team-2027-${index}`} className="scroll-mt-24 border-b border-ink-line py-7 sm:py-10">
+                    <div className="mb-6 flex flex-wrap items-center justify-between gap-3 border-b border-ink-line pb-4">
+                      <h3 id={`team-2027-${index}`} className={`inline-flex whitespace-nowrap border border-ink px-2.5 py-1 font-mono text-xs uppercase tracking-widest text-ink-solid ${team.accent}`}>
+                        0{index + 1} / {team.name.toUpperCase()} DEPARTMENT
+                      </h3>
+                      <span className="font-mono text-[10px] uppercase tracking-widest text-ink-muted">HEAD / SCOM / JCOM</span>
+                    </div>
+
+                    {team.scoms.length === 2 ? (
+                      <div className="mx-auto grid max-w-5xl grid-cols-2 items-center gap-x-2 gap-y-3 md:grid-cols-[minmax(240px,1fr)_minmax(320px,1.25fr)_minmax(240px,1fr)] md:gap-4 lg:gap-6">
+                        <div className="order-2 flex justify-center transition-transform md:order-none md:col-start-1 md:row-start-1 md:translate-y-3 md:-rotate-3">
+                          <div className="w-full max-w-[250px]"><span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">SCOM</span><TeamPersonCard member={team.scoms[0]} onSelect={setSelected} /></div>
+                        </div>
+                        <div className="order-1 col-span-2 md:order-none md:col-span-1 md:col-start-2 md:row-start-1">
+                          <span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">DEPARTMENT HEAD</span>
+                          <TeamPersonCard member={team.head} onSelect={setSelected} featured />
+                        </div>
+                        <div className="order-3 flex justify-center transition-transform md:order-none md:col-start-3 md:row-start-1 md:translate-y-3 md:rotate-3">
+                          <div className="w-full max-w-[250px]"><span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">SCOM</span><TeamPersonCard member={team.scoms[1]} onSelect={setSelected} /></div>
+                        </div>
+                      </div>
+                    ) : team.scoms.length === 1 ? (
+                      <div className="mx-auto grid max-w-3xl grid-cols-2 items-start gap-3 sm:gap-5">
+                        <div>
+                          <span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">DEPARTMENT HEAD</span>
+                          <TeamPersonCard member={team.head} onSelect={setSelected} featured />
+                        </div>
+                        <div>
+                          <span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">SCOM</span>
+                          <TeamPersonCard member={team.scoms[0]} onSelect={setSelected} featured />
+                        </div>
+                      </div>
+                    ) : (
+                      <div className="mx-auto max-w-[320px]">
+                        <span className="mb-2 block text-center font-mono text-[10px] uppercase tracking-[0.18em] text-ink-muted">DEPARTMENT HEAD</span>
+                        <TeamPersonCard member={team.head} onSelect={setSelected} featured />
+                      </div>
+                    )}
+
+                    <div className="mt-6 border-t border-ink-line pt-5 sm:mt-7 sm:pt-6">
+                      <div className="mb-5 flex items-center justify-between gap-4">
+                        <h4 className={`inline-block border border-ink px-2 py-1 font-mono text-[10px] uppercase tracking-widest text-ink-solid ${team.accent}`}>JCOM / JUNIOR COMMITTEE</h4>
+                        <span className="font-mono text-xs text-ink-muted">{String(team.jcoms.length).padStart(2, "0")} MEMBERS</span>
+                      </div>
+                      <div className="flex flex-wrap justify-center gap-3">
+                        {team.jcoms.map((member) => (
+                          <div key={member.cover} className="min-w-0 flex-[1_1_160px]">
+                            <TeamPersonCard member={member} onSelect={setSelected} />
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </section>
+                ))}
+              </div>
+
+              <section aria-labelledby="ending-heading-2027" className="py-12 sm:py-16">
+                <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12">
+                  <div className="flex flex-col gap-5 lg:col-span-6">
+                    <span className="font-mono text-xs uppercase tracking-widest text-ink-muted">GDG TSEC // ONE COMMUNITY</span>
+                    <h3 id="ending-heading-2027" className="font-display text-4xl font-bold leading-tight tracking-tight text-ink sm:text-5xl">
+                      Great things happen when people build together.
+                    </h3>
+                    <p className="font-body text-base text-ink-muted sm:text-lg">Different perspectives. Different skills. One community.</p>
+                    <div className="pt-2">
+                      <Link href="/events" className="btn-water btn-water-ink group inline-flex items-center gap-2.5 border border-ink bg-lime px-6 py-3 font-body text-base font-semibold text-ink-solid hover:-translate-y-0.5">
+                        <span>Explore our events</span><span aria-hidden="true" className="inline-block transition-transform duration-150 group-hover:translate-x-0.5 group-hover:-translate-y-0.5">↗</span>
+                      </Link>
+                    </div>
+                  </div>
+                  <div className="border border-ink bg-paper p-3 lg:col-span-6">
+                    <div className="aspect-[4/3] w-full overflow-hidden border border-ink-line bg-paper-deep">
+                      <img src="/teams/2027/2027_committee_group.jpg" alt="GDG TSEC 2027 committee group photo" loading="lazy" className="h-full w-full object-cover object-[center_42%]" />
+                    </div>
+                    <div className="flex items-center justify-between pt-2.5 font-mono text-xs text-ink-muted">
+                      <span>2027 COMMITTEE</span><span>MUMBAI</span>
+                    </div>
+                  </div>
+                </div>
+              </section>
+            </section>
+          )}
         </section>
 
+          {selectedYear === "2026" && (
+            <>
         {/* 02. THE DEPARTMENT INDEX */}
         <section
           aria-labelledby="dept-index-heading"
@@ -1023,6 +1319,8 @@ export default function TeamsPage() {
             </div>
           </div>
         </section>
+            </>
+          )}
       </div>
 
       {/* Editorial Member Profile Modal */}
@@ -1065,7 +1363,7 @@ export default function TeamsPage() {
                   <img
                     src={selected.cover}
                     alt={selected.name}
-                    className="w-full h-full object-cover object-top"
+                    className={`w-full h-full object-cover ${teamImagePosition(selected)}`}
                   />
                 </div>
                 <div className="sm:col-span-7 flex flex-col gap-3">

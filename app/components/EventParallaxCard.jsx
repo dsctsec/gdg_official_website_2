@@ -48,6 +48,16 @@ function getStatusBadgeStyle(status) {
 function EventParallaxCard({ event, index, total, onInspect }) {
   const theme = EDITORIAL_THEMES[index % EDITORIAL_THEMES.length];
   const isLast = index === total - 1;
+  const posterWidthClass = event.imgSrc.endsWith("mockupp2.jpeg")
+    ? "max-w-[310px]"
+    : event.imgSrc.endsWith("hacksync.jpeg")
+      ? "max-w-[320px]"
+      : "max-w-[400px]";
+  const posterAspectClass = event.imgSrc.endsWith("mockupp2.jpeg")
+    ? "aspect-[973/1264]"
+    : event.imgSrc.endsWith("hacksync.jpeg")
+      ? "aspect-[4/5]"
+      : "aspect-square";
   const counterLabel = `${String(index + 1).padStart(2, "0")} / ${String(
     total
   ).padStart(2, "0")}`;
@@ -103,15 +113,15 @@ function EventParallaxCard({ event, index, total, onInspect }) {
         {/* Main split content */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center my-auto py-3">
           {/* Poster / Image with horizontal parallax */}
-          <div className="lg:col-span-6 lg:order-2 w-full">
-            <div className="border border-ink bg-paper p-2 rounded-xl">
-              <div className="relative w-full h-[24dvh] sm:h-[32dvh] lg:h-[46dvh] max-h-[440px] rounded-lg border border-ink-line bg-paper-deep overflow-hidden">
+          <div className="lg:col-span-6 lg:order-2 flex w-full justify-center">
+            <div className={`w-full ${posterWidthClass} border border-ink bg-paper p-2 rounded-xl`}>
+              <div className={`relative mx-auto w-full ${posterAspectClass} rounded-lg border border-ink-line bg-paper-deep overflow-hidden`}>
                 <img
                   src={event.imgSrc}
                   alt={`Poster for ${event.title}`}
                   decoding="async"
                   loading="eager"
-                  className="event-card-img w-[114%] max-w-none -ml-[7%] h-full object-cover will-change-transform"
+                  className="event-card-img h-full w-full object-cover will-change-transform"
                 />
               </div>
               <div className="pt-2 px-1 flex items-center justify-between font-mono text-[11px] text-ink-muted uppercase">

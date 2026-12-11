@@ -383,56 +383,52 @@ export default function EventsPage() {
               </div>
             </div>
 
-            {/* Right: Overlapping Event Collage with Scroll Parallax */}
+            {/* Right: HackSync Doomsday Poster */}
             <div
               ref={heroCollageRef}
-              className="lg:col-span-6 relative min-h-[340px] sm:min-h-[420px]"
+              className="lg:col-span-6 relative flex min-h-[340px] items-center justify-center sm:min-h-[420px]"
             >
               <motion.div
                 style={{ y: mainFrameY }}
-                className="w-4/5 ml-auto border border-ink bg-paper p-2 will-change-transform"
+                className="mx-auto w-[min(78%,300px)] border border-ink bg-paper p-2 will-change-transform"
               >
-                <div className="pb-2 flex items-center justify-between font-mono text-xs text-ink-muted">
-                  <span>ARCHIVE // 01</span>
-                  <span>TSEC CAMPUS</span>
-                </div>
-                <div className="w-full aspect-[16/10] overflow-hidden border border-ink-line">
+                <div className="w-full aspect-[7/10] overflow-hidden border border-ink-line">
                   <img
-                    src="/gallery/2.png"
-                    alt="GDG TSEC community workshop session"
-                    className="w-full h-full object-cover"
+                    src="/events/hacksync-doomsday.jpg"
+                    alt="HackSync Doomsday event poster"
+                    className="h-full w-full object-cover"
                   />
                 </div>
               </motion.div>
 
               <motion.div
                 style={{ y: frag1Y }}
-                className="absolute left-0 bottom-4 w-44 sm:w-56 border border-ink bg-paper p-1.5 z-10 will-change-transform"
+                className="absolute bottom-12 left-[2%] z-10 w-28 border border-ink bg-paper p-1.5 shadow-[3px_3px_0_var(--theme-ink)] will-change-transform sm:bottom-14 sm:left-[8%] sm:w-40"
               >
                 <div className="w-full aspect-[16/10] overflow-hidden border border-ink-line">
                   <img
                     src="/events/hacksync.jpeg"
-                    alt="Hacksync hackathon"
-                    className="w-full h-full object-cover"
+                    alt="HackSync event poster"
+                    className="h-full w-full object-cover"
                   />
                 </div>
-                <span className="font-mono text-[11px] text-ink block pt-1">
+                <span className="block pt-1 font-mono text-[9px] text-ink sm:text-[11px]">
                   HACKSYNC
                 </span>
               </motion.div>
 
               <motion.div
                 style={{ y: frag2Y }}
-                className="absolute right-4 sm:right-8 -bottom-2 w-40 sm:w-48 border border-ink bg-paper p-1.5 z-20 will-change-transform"
+                className="absolute bottom-2 right-[2%] z-20 w-28 border border-ink bg-paper p-1.5 shadow-[3px_3px_0_var(--theme-ink)] will-change-transform sm:right-[8%] sm:w-40"
               >
-                <div className="w-full aspect-[4/3] overflow-hidden border border-ink-line">
+                <div className="w-full aspect-[3/4] overflow-hidden border border-ink-line">
                   <img
                     src="/events/mockupp2.jpeg"
-                    alt="Mock-upp 2.0 frontend hackathon"
-                    className="w-full h-full object-cover"
+                    alt="Mock-Upp 2.0 hackathon poster"
+                    className="h-full w-full object-contain"
                   />
                 </div>
-                <span className="font-mono text-[11px] text-ink block pt-1">
+                <span className="block pt-1 font-mono text-[9px] text-ink sm:text-[11px]">
                   MOCK-UPP 2.0
                 </span>
               </motion.div>
@@ -612,11 +608,11 @@ export default function EventsPage() {
               </div>
             </div>
 
-            <div className="lg:col-span-6 border border-ink bg-paper p-3">
-              <div className="w-full aspect-[16/9] overflow-hidden border border-ink-line">
+            <div className="mx-auto w-full max-w-[400px] border border-ink bg-paper p-3 lg:col-span-6">
+              <div className="w-full aspect-[515/730] overflow-hidden border border-ink-line">
                 <img
-                  src="/events/hacksync.jpeg"
-                  alt="Students collaborating at a GDG TSEC event"
+                  src="/events/hacksync-doomsday.jpg"
+                  alt="HackSync Doomsday event poster, January 20–22, 2027"
                   className="w-full h-full object-cover"
                 />
               </div>

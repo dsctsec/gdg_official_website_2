@@ -46,21 +46,27 @@ const PILLARS = [
 ];
 
 const GALLERY_TOP = [
-  { src: "/gallery/2.png", label: "LENS // 01", caption: "TSEC Workshop Lab" },
-  { src: "/gallery/3.png", label: "LENS // 02", caption: "Hands-on Session" },
-  { src: "/gallery/4.png", label: "LENS // 03", caption: "Team Collaboration" },
-  { src: "/gallery/5.png", label: "LENS // 04", caption: "Speaker Spotlight" },
-  { src: "/gallery/6.png", label: "LENS // 05", caption: "Hackathon Sprint" },
-  { src: "/gallery/7.png", label: "LENS // 06", caption: "Campus Community" },
+  { src: "/gallery/lens-2027-02.jpg", label: "LENS // 02", caption: "Campus Meetup" },
+  { src: "/gallery/lens-2027-03.jpg", label: "LENS // 03", caption: "Hackathon Break" },
+  { src: "/gallery/lens-2027-04.jpg", label: "LENS // 04", caption: "Turing Breach Winners" },
+  { src: "/gallery/2.png", label: "LENS // 09", caption: "TSEC Workshop Lab" },
+  { src: "/gallery/3.png", label: "LENS // 10", caption: "Hands-on Session" },
+  { src: "/gallery/4.png", label: "LENS // 11", caption: "Team Collaboration" },
+  { src: "/gallery/5.png", label: "LENS // 12", caption: "Speaker Spotlight" },
+  { src: "/gallery/6.png", label: "LENS // 13", caption: "Hackathon Sprint" },
 ];
 
 const GALLERY_BOTTOM = [
-  { src: "/gallery/11.png", label: "LENS // 07", caption: "Design Critique" },
-  { src: "/gallery/14.jpg", label: "LENS // 08", caption: "Demo Day" },
-  { src: "/gallery/15.jpg", label: "LENS // 09", caption: "Build Together" },
-  { src: "/gallery/16.jpg", label: "LENS // 10", caption: "Study Jam" },
-  { src: "/gallery/17.jpg", label: "LENS // 11", caption: "Developer Circle" },
-  { src: "/gallery/18.jpg", label: "LENS // 12", caption: "GDG TSEC Moments" },
+  { src: "/gallery/lens-2027-05.jpg", label: "LENS // 05", caption: "Turing Breach Winners" },
+  { src: "/gallery/lens-2027-06.jpg", label: "LENS // 06", caption: "Turing Breach Winners" },
+  { src: "/gallery/lens-2027-07.jpg", label: "LENS // 07", caption: "Community Moments" },
+  { src: "/gallery/lens-2027-08.jpg", label: "LENS // 08", caption: "GDG TSEC Group" },
+  { src: "/gallery/11.png", label: "LENS // 15", caption: "Design Critique" },
+  { src: "/gallery/14.jpg", label: "LENS // 16", caption: "Demo Day" },
+  { src: "/gallery/15.jpg", label: "LENS // 17", caption: "Build Together" },
+  { src: "/gallery/16.jpg", label: "LENS // 18", caption: "Study Jam" },
+  { src: "/gallery/17.jpg", label: "LENS // 19", caption: "Developer Circle" },
+  { src: "/gallery/18.jpg", label: "LENS // 20", caption: "GDG TSEC Moments" },
 ];
 
 const FAQS = [
@@ -95,38 +101,10 @@ const FAQS = [
 ];
 
 export default function HomePage() {
-  const [counters, setCounters] = useState({
-    members: 0,
-    events: 0,
-    domains: 0,
-  });
   const [openFaq, setOpenFaq] = useState(0);
 
   const motifStageRef = useRef(null);
   const aboutRef = useRef(null);
-
-  // Subtle counter reveal on mount
-  useEffect(() => {
-    const targets = { members: 200, events: 50, domains: 5 };
-    const start = performance.now();
-    const duration = 900;
-    let rafId;
-
-    const tick = (now) => {
-      const t = Math.min(1, (now - start) / duration);
-      const eased = 1 - Math.pow(1 - t, 3);
-      setCounters({
-        members: Math.round(targets.members * eased),
-        events: Math.round(targets.events * eased),
-        domains: Math.max(1, Math.round(targets.domains * eased)),
-      });
-      if (t < 1) {
-        rafId = requestAnimationFrame(tick);
-      }
-    };
-    rafId = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(rafId);
-  }, []);
 
   // Pointer parallax on the modular sculpture in the Hero
   useEffect(() => {
@@ -204,12 +182,6 @@ export default function HomePage() {
             <span className="font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-muted">
               GOOGLE DEVELOPER GROUPS · THADOMAL SHAHANI ENGINEERING COLLEGE
             </span>
-            <div className="flex items-center gap-4 sm:gap-6 font-mono text-[10px] sm:text-[11px] uppercase tracking-widest text-ink-muted">
-              <span className="hidden sm:inline">EXP.01 // DIGITAL PLAYGROUND</span>
-              <span className="text-ink font-medium">
-                19.0644° N, 72.8358° E
-              </span>
-            </div>
           </div>
 
           <div className="relative grid grid-cols-12 gap-x-4 sm:gap-x-6 items-start py-1">
@@ -316,13 +288,10 @@ export default function HomePage() {
                   {/* Candid Campus Workshop Cutout */}
                   <div className="relative w-full max-w-[340px] h-[215px] sm:h-[230px] border border-ink bg-paper-deep overflow-hidden sm:mr-24">
                     <img
-                      src="/gallery/2.png"
-                      alt="GDG TSEC students collaborating at a campus workshop"
-                      className="w-full h-full object-cover"
+                      src="/gallery/home-hero-community.jpg"
+                      alt="GDG TSEC committee gathered on campus"
+                      className="w-full h-full object-cover object-[center_68%] scale-110"
                     />
-                    <span className="absolute top-2 left-2 bg-paper border border-ink px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-ink">
-                      TSEC // LAB
-                    </span>
                   </div>
 
                   {/* Signature GDG TSEC Modular Sculpture */}
@@ -437,55 +406,6 @@ export default function HomePage() {
             </div>
           </div>
 
-          {/* Bottom Editorial Metrics Strip */}
-          <div className="border-t border-ink-line pt-5 mt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-6">
-            <div
-              className="flex flex-wrap items-center gap-6 sm:gap-10"
-              aria-label="Community statistics"
-            >
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-3xl sm:text-[36px] font-bold tracking-tight text-ink tabular-nums">
-                  {counters.members}+
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                  MEMBERS
-                </span>
-              </div>
-              <div className="hidden sm:block h-6 w-px bg-ink-line" aria-hidden="true" />
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-3xl sm:text-[36px] font-bold tracking-tight text-ink tabular-nums">
-                  {counters.events}+
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                  EVENTS
-                </span>
-              </div>
-              <div className="hidden sm:block h-6 w-px bg-ink-line" aria-hidden="true" />
-              <div className="flex items-baseline gap-2.5">
-                <span className="font-display text-3xl sm:text-[36px] font-bold tracking-tight text-ink tabular-nums">
-                  {counters.domains}+
-                </span>
-                <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted">
-                  DOMAINS
-                </span>
-              </div>
-            </div>
-
-            <a
-              href="#about"
-              className="group inline-flex items-center gap-3 w-fit focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ink"
-            >
-              <span className="font-mono text-[11px] uppercase tracking-widest text-ink-muted group-hover:text-ink transition-colors duration-150">
-                02 / ABOUT THE CHAPTER
-              </span>
-              <span
-                className="inline-flex items-center justify-center w-8 h-8 border border-ink rounded-[3px] bg-paper group-hover:bg-lime group-hover:text-ink-solid transition-colors duration-150 font-mono text-sm"
-                aria-hidden="true"
-              >
-                ↓
-              </span>
-            </a>
-          </div>
         </section>
 
         {/* 02. ABOUT THE CHAPTER — SWISS EDITORIAL PILLARS WITH SCROLL PARALLAX */}
