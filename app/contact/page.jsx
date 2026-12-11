@@ -606,11 +606,38 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              {/* CH-03: WhatsApp Group */}
+              {/* CH-03: Instagram */}
+              <div className="group border-b border-ink py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center hover:bg-paper-deep transition-colors px-3 sm:px-4">
+                <div className="md:col-span-2 flex items-center gap-4">
+                  <span className="font-mono text-xs text-ink-muted">CH—03</span>
+                  <span className="w-8 h-8 rounded-[3px] bg-coral text-ink-solid font-mono text-lg font-bold flex items-center justify-center border border-ink" aria-hidden="true">
+                    ◎
+                  </span>
+                </div>
+                <div className="md:col-span-4">
+                  <span className="font-mono text-xs uppercase tracking-widest text-ink-muted block">INSTAGRAM</span>
+                  <h3 className="font-display font-bold text-2xl sm:text-3xl text-ink mt-1">See our campus moments</h3>
+                </div>
+                <div className="md:col-span-4">
+                  <p className="font-body text-sm text-ink-muted">Photos, reels, and updates from the GDG TSEC community.</p>
+                </div>
+                <div className="md:col-span-2 flex md:justify-end">
+                  <a
+                    href="https://www.instagram.com/gdg_tsec/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn-water btn-water-coral font-mono text-xs uppercase tracking-wider bg-paper border border-ink text-ink px-4 py-2 rounded-[3px]"
+                  >
+                    FOLLOW ↗
+                  </a>
+                </div>
+              </div>
+
+              {/* CH-04: WhatsApp Group */}
               <div className="group border-b border-ink py-7 grid grid-cols-1 md:grid-cols-12 gap-5 items-center hover:bg-paper-deep transition-colors px-3 sm:px-4">
                 <div className="md:col-span-2 flex items-center gap-4">
                   <span className="font-mono text-xs text-ink-muted">
-                    CH—03
+                    CH—04
                   </span>
                   <span className="w-8 h-8 rounded-[3px] bg-lime text-ink-solid font-mono text-xs font-bold flex items-center justify-center border border-ink">
                     WA
