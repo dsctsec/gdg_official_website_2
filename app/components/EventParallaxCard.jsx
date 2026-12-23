@@ -1,6 +1,7 @@
 "use client";
 
 import React, { memo } from "react";
+import Link from "next/link";
 import { IoArrowForward, IoCalendarOutline } from "react-icons/io5";
 
 const EDITORIAL_THEMES = [
@@ -172,6 +173,13 @@ function EventParallaxCard({ event, index, total, onInspect }) {
                 <span>Exhibition Detail</span>
                 <span aria-hidden="true">→</span>
               </button>
+
+              <Link
+                href={`/events/${event.slug}`}
+                className="font-mono text-xs uppercase tracking-wider text-ink-muted hover:text-ink underline underline-offset-4 px-1"
+              >
+                Event Page
+              </Link>
             </div>
           </div>
         </div>

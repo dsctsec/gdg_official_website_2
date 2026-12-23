@@ -1,9 +1,14 @@
 import { Space_Grotesk, DM_Sans, IBM_Plex_Mono } from "next/font/google";
 import "./globals.css";
 import ClientLayoutWrapper from "./components/ClientLayoutWrapper";
-import Script from "next/script";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/react";
+import {
+  SITE_URL,
+  SITE_NAME,
+  SITE_FULL_NAME,
+  SOCIAL_LINKS,
+} from "../lib/site";
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
@@ -24,14 +29,22 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata = {
-  metadataBase: new URL("https://gdgtsecoffical.dpdns.org"),
-  title: { default: "GDG TSEC", template: "%s | GDG TSEC" },
+  metadataBase: new URL(SITE_URL),
+  title: { default: `${SITE_NAME} — Google Developer Groups, Mumbai`, template: `%s | ${SITE_NAME}` },
   description:
-    "Google Developer Groups – TSEC. Learn, build, grow with GDG TSEC.",
-  keywords: ["GDG", "Google Developer Groups", "TSEC", "Hackathon", "Hacksync"],
-  authors: [{ name: "GDG TSEC" }],
-  creator: "GDG TSEC",
-  alternates: { canonical: "/" },
+    "Google Developer Groups on Campus at Thadomal Shahani Engineering College (GDG TSEC), Mumbai — student developer community hosting Hacksync hackathons, AI/ML & cloud workshops, and tech talks.",
+  keywords: [
+    "GDG TSEC",
+    "Google Developer Groups TSEC",
+    "Thadomal Shahani Engineering College",
+    "GDG Mumbai",
+    "Hacksync",
+    "Mock-upp",
+    "TSEC Hackathon",
+    "Student Developer Community Mumbai",
+  ],
+  authors: [{ name: SITE_NAME, url: SITE_URL }],
+  creator: SITE_NAME,
   icons: { icon: "/Logo.png" },
   robots: {
     index: true,
@@ -42,15 +55,17 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: "/",
-    siteName: "GDG TSEC",
-    title: "GDG TSEC",
-    description: "Official GDG TSEC website",
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: "GDG TSEC" }],
+    siteName: SITE_NAME,
+    title: `${SITE_NAME} — ${SITE_FULL_NAME}`,
+    description:
+      "Learn, build, and grow with GDG TSEC at Thadomal Shahani Engineering College, Bandra West, Mumbai.",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "GDG TSEC — Mumbai" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "GDG TSEC",
-    description: "Official GDG TSEC website",
+    title: `${SITE_NAME} — Mumbai`,
+    description:
+      "Google Developer Groups on Campus at Thadomal Shahani Engineering College, Mumbai.",
     images: ["/og.png"],
   },
   manifest: "/site.webmanifest",
@@ -73,8 +88,9 @@ export default function RootLayout({ children }) {
     <html lang="en" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }} />
+        <link rel="preconnect" href="https://lottie.host" />
+        <link rel="dns-prefetch" href="https://lottie.host" />
         <link rel="preload" as="image" href="/Logo.png" />
-        <link rel="preload" as="image" href="/og.png" />
       </head>
       <body
         className={`${spaceGrotesk.variable} ${dmSans.variable} ${ibmPlexMono.variable} bg-paper text-ink font-body antialiased selection:bg-lime selection:text-ink-solid`}
@@ -83,32 +99,44 @@ export default function RootLayout({ children }) {
         <Analytics />
         <SpeedInsights />
 
-        <Script
-          id="ld-org"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Organization",
-              name: "GDG TSEC",
-              url: "https://gdgtsecoffical.dpdns.org/",
-              logo: "https://gdgtsecoffical.dpdns.org/Logo.png",
+              name: SITE_NAME,
+              alternateName: SITE_FULL_NAME,
+              url: `${SITE_URL}/`,
+              logo: `${SITE_URL}/Logo.png`,
+              email: "dsctsec@gmail.com",
+              address: {
+                "@type": "PostalAddress",
+                streetAddress:
+                  "Thadomal Shahani Engineering College, Advocate Nari Gursahani Marg, 37th Rd, Bandra West",
+                addressLocality: "Mumbai",
+                addressRegion: "Maharashtra",
+                postalCode: "400050",
+                addressCountry: "IN",
+              },
               sameAs: [
-                "https://www.linkedin.com/company/gdg-tsec/",
-                "https://chat.whatsapp.com/BsLBWWGIAcz379C9BSRuIM",
+                SOCIAL_LINKS.community,
+                SOCIAL_LINKS.linkedin,
+                SOCIAL_LINKS.instagram,
+                SOCIAL_LINKS.whatsapp,
               ],
             }),
           }}
         />
-        <Script
-          id="ld-website"
+        <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "WebSite",
-              name: "GDG TSEC",
-              url: "https://gdgtsecoffical.dpdns.org/",
+              name: SITE_NAME,
+              alternateName: SITE_FULL_NAME,
+              url: `${SITE_URL}/`,
             }),
           }}
         />
