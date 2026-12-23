@@ -15,6 +15,18 @@ export default function ClientLayoutWrapper({ children }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const isAutomated =
+      typeof navigator !== "undefined" && Boolean(navigator.webdriver);
+
+    if (reduced || isAutomated) {
+      setLoading(false);
+      return;
+    }
+
     const timer = setTimeout(() => {
       setLoading(false);
     }, 3700);

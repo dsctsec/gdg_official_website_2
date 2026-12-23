@@ -1,7 +1,7 @@
 {
   "name": "GDG TSEC",
   "short_name": "GDG TSEC",
-  "description": "Google Developer Groups - Thadomal Shahani Engineering College",
+  "description": "Google Developer Groups on Campus – Thadomal Shahani Engineering College, Mumbai",
   "icons": [
     {
       "src": "/Logo.png",
@@ -10,8 +10,8 @@
       "purpose": "any maskable"
     }
   ],
-  "theme_color": "#0b1220",
-  "background_color": "#0b1220",
+  "theme_color": "#F3F0E8",
+  "background_color": "#1A1A1A",
   "display": "standalone",
   "start_url": "/",
   "scope": "/"
